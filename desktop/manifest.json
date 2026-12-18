@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.3",
+  "name": "consulsales-tools",
+  "display_name": "ConsulSales Free LinkedIn Tools",
+  "version": "1.0.0",
+  "description": "Free LinkedIn growth tools for B2B founders: profile, DM and hook grading, pipeline maths, ICP builder and post formatter.",
+  "long_description": "Score your LinkedIn profile, grade DMs and post hooks, work out your outreach funnel, build an Ideal Client Profile and format posts with bold and italic text. Everything runs on your computer. No API keys, no account, nothing is sent anywhere.",
+  "author": { "name": "ConsulSales", "url": "https://consulsales.com" },
+  "homepage": "https://consulsales.com/tools/",
+  "repository": { "type": "git", "url": "https://github.com/houdaifaelaouni/consulsales-tools" },
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/consulsales-mcp.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/consulsales-mcp.mjs"] }
+  },
+  "tools": [
+    { "name": "analyze_linkedin_profile", "description": "Score a LinkedIn profile and get a fix list" },
+    { "name": "grade_linkedin_dm", "description": "Grade a connection note, first message or follow-up" },
+    { "name": "grade_linkedin_hook", "description": "Score a post opening and preview the see-more cut" },
+    { "name": "calculate_linkedin_pipeline", "description": "Funnel maths from requests to revenue" },
+    { "name": "build_icp", "description": "Build a one-page Ideal Client Profile" },
+    { "name": "format_linkedin_post", "description": "Unicode bold, italic and lists for LinkedIn posts" },
+    { "name": "linkedin_scorecard", "description": "Combine scores into one LinkedIn grade" },
+    { "name": "list_free_guides", "description": "Free ConsulSales guides" }
+  ],
+  "keywords": ["linkedin", "b2b", "sales", "outreach"],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=18.0.0" } }
+}

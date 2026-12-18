@@ -1,0 +1,10 @@
+{
+  "name": "consulsales-tools",
+  "version": "1.0.0",
+  "description": "Free LinkedIn growth tools for B2B founders: Profile Analyzer, DM Grader, Hook Grader, Pipeline Calculator, ICP Builder, Post Formatter and Score Card. Runs locally, no API keys.",
+  "author": { "name": "ConsulSales", "url": "https://consulsales.com" },
+  "homepage": "https://consulsales.com/tools/",
+  "repository": "https://github.com/houdaifaelaouni/consulsales-tools",
+  "license": "MIT",
+  "keywords": ["linkedin", "b2b", "sales", "outreach", "lead-generation", "mcp"]
+}

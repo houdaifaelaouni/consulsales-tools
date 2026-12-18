@@ -1,0 +1,12 @@
+{
+  "name": "consulsales",
+  "description": "Free LinkedIn tools from ConsulSales",
+  "owner": { "name": "ConsulSales", "url": "https://consulsales.com" },
+  "plugins": [
+    {
+      "name": "consulsales-tools",
+      "source": "./",
+      "description": "Free LinkedIn growth tools for B2B founders: profile, DM and hook grading, pipeline maths, ICP builder and post formatter."
+    }
+  ]
+}

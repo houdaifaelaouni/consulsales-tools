@@ -1,0 +1,50 @@
+{
+  "name": "consulsales-tools",
+  "version": "1.0.0",
+  "description": "ConsulSales free LinkedIn tools (Profile Analyzer, DM Grader, Hook Grader, Pipeline Calculator, ICP Builder, Post Formatter, Score Card) as an MCP server and Claude Code plugin.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "consulsales-tools": "dist/consulsales-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "start:http": "node src/server.js --http",
+    "test": "node --test test/*.test.js",
+    "build": "esbuild src/server.js --bundle --platform=node --format=esm --target=node18 --minify --legal-comments=none --outfile=dist/consulsales-mcp.mjs --banner:js=\"import { createRequire as __cr } from \\\"module\\\"; const require = __cr(import.meta.url);\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "linkedin",
+    "b2b",
+    "sales",
+    "lead-generation"
+  ],
+  "author": "ConsulSales (https://consulsales.com)",
+  "license": "MIT",
+  "homepage": "https://consulsales.com/tools/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/houdaifaelaouni/consulsales-tools.git"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7",
+    "esbuild": "^0.28.2"
+  }
+}
