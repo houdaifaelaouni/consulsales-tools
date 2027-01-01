@@ -47,7 +47,7 @@ export function createServer() {
     description: "Grade a LinkedIn connection note, first message or follow-up out of 100 for length, personalisation, focus, early pitching, questions, links and tone.",
     inputSchema: {
       message: z.string().min(1).max(8000).describe("The message to grade"),
-      kind: z.enum(["note", "opener", "follow"]).optional().describe("note = connection note (300 char limit), opener = first message, follow = follow-up. Default opener"),
+      kind: z.enum(["note", "opener", "follow"]).optional().describe("note = connection note (200 char limit), opener = first message, follow = follow-up. Default opener"),
     },
     annotations: { title: "LinkedIn DM Grader", ...RO },
   }, reply(gradeDm));
