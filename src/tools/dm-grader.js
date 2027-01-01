@@ -2,7 +2,7 @@
 import { c, score, label, fixes, sentences, words, checklist, footer, publicChecks } from "./common.js";
 
 export const KINDS = { note: "connection note", opener: "first message", follow: "follow-up" };
-const LIMITS = { note: [80, 300], opener: [120, 500], follow: [60, 350] };
+const LIMITS = { note: [80, 200], opener: [120, 500], follow: [60, 350] };
 
 const badOpen = /^(hi|hello|hey|dear)?[\s,!]*(\w+[\s,!]*)?(i hope (this|you)|hope you('re| are)|my name is|i am|i'm|i wanted to|i came across|quick question|greetings)/i;
 const pitch = /\b(our services|we offer|we provide|our agency|our company|we help|i help|book a call|hop on a call|jump on a call|quick call|15[- ]?min|30[- ]?min|calendly|demo|pricing|discount|special offer|free trial)\b/i;
@@ -27,7 +27,7 @@ export function gradeDm({ message, kind = "opener" }) {
   const checks = [];
 
   checks.push(
-    kind === "note" && len > 300 ? c("fail", "Too long for a connection note", `LinkedIn cuts notes at 300 characters. You're at ${len}.`, 3)
+    kind === "note" && len > 200 ? c("fail", "Too long for a connection note", `LinkedIn cuts notes at 200 characters. You're at ${len}.`, 3)
     : len > hi * 1.4 ? c("fail", "Too long", `${len} characters. A ${name} works best around ${lo} to ${hi}.`, 3)
     : len > hi ? c("warn", "A little long", `${len} characters. Trim toward ${hi} so it reads in one glance.`, 3)
     : len < lo / 2 ? c("warn", "Very short", "Short is good, but add one specific detail so it doesn't look automated.", 3)

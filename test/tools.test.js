@@ -14,8 +14,9 @@ test("dm grader likes a personal question", () => {
   assert.ok(r.score >= 85, `score ${r.score}`);
 });
 
-test("connection note over 300 chars fails", () => {
-  const r = gradeDm({ message: "a ".repeat(200), kind: "note" });
+test("connection note over 200 chars fails", () => {
+  const r = gradeDm({ message: "a".repeat(201), kind: "note" });
+  assert.notEqual(gradeDm({ message: "a".repeat(200), kind: "note" }).checks[0].title, "Too long for a connection note");
   assert.equal(r.checks[0].title, "Too long for a connection note");
 });
 
